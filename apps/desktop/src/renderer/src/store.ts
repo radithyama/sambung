@@ -84,7 +84,7 @@ export const useStore = create<State>()(() => ({
   dialog: null,
   toasts: [],
   announcement: null,
-  tasksOpen: window.innerWidth >= 1100,
+  tasksOpen: false,
   menuOpen: false,
 }));
 

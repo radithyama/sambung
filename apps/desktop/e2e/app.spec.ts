@@ -82,7 +82,9 @@ test('a link opens its message in the app that is already running', async ({ sig
   await expect(article).toBeFocused();
 });
 
-test('a task can be edited from its message when the tasks panel is closed', async ({ signIn }) => {
+test('in a narrow window the task list makes room, and tasks open from their message', async ({
+  signIn,
+}) => {
   const { page } = await signIn('sari');
   await page.setViewportSize({ width: 960, height: 800 });
   await expect(tasksPanel(page)).toBeHidden();
@@ -92,6 +94,9 @@ test('a task can be edited from its message when the tasks panel is closed', asy
   await page.getByLabel('What needs doing?').fill('Send the new slides');
   await page.getByRole('button', { name: 'Save task', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Task: Send the new slides' })).toBeVisible();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(tasksPanel(page)).toBeVisible();
 });
 
 test('settings change language, size and theme, and are remembered', async ({ signIn, launch }) => {

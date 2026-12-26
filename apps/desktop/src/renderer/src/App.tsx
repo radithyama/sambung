@@ -40,8 +40,8 @@ function Shell() {
   const drawer = menuIsDrawer && menuOpen ? 'menu' : tasksAreDrawer && tasksOpen ? 'tasks' : null;
 
   useEffect(() => {
-    // Shrinking the window shouldn't suddenly cover the conversation.
-    if (tasksAreDrawer) setTasksOpen(false);
+    // In a narrow window the list would cover the conversation. It returns when there is room.
+    setTasksOpen(!tasksAreDrawer);
   }, [tasksAreDrawer]);
 
   useEffect(() => {
