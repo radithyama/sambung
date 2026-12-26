@@ -1,0 +1,28 @@
+# Push a tag such as v0.1.0 to build installers and attach them to a draft release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      # One at a time, so that both add to the same draft release.
+      max-parallel: 1
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run release -w @sambung/desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
