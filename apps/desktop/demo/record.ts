@@ -66,6 +66,10 @@ async function seedSprint(db: Database): Promise<void> {
   }
 }
 
+/** Test machines hide the pointer, so its path is saved and drawn in afterwards. */
+const moves: { at: number; x: number; y: number }[] = [];
+let start = Date.now();
+
 const mouse = spawn(
   'powershell',
   ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(import.meta.dirname, 'mouse.ps1')],
@@ -105,6 +109,7 @@ class Teammate {
     );
     const x = Math.round(content.x + box.x + box.width / 2);
     const y = Math.round(content.y + box.y + box.height / 2);
+    moves.push({ at: (Date.now() - start) / 1000, x, y });
     mouse.stdin.write(`${x} ${y}\n`);
     await once(mouseReplies, 'line');
     await pause(150);
@@ -167,7 +172,7 @@ const film = spawn(
 );
 await once(film.stderr, 'data');
 film.stderr.resume();
-const start = Date.now();
+start = Date.now();
 const captions: { at: number; text: string }[] = [];
 const caption = (text: string) => {
   captions.push({ at: (Date.now() - start) / 1000, text });
@@ -175,7 +180,7 @@ const caption = (text: string) => {
 };
 
 try {
-  caption('A sprint check-in. Sari leads the sprint, Budi is the developer.');
+  caption('A sprint check-in. Sari (left) leads the sprint. Budi (right) is the developer.');
   await pause(2500);
   await budi.say('Morning! The payment step passed all its tests.');
   await pause(1200);
@@ -280,7 +285,7 @@ try {
   const end = (Date.now() - start) / 1000;
   film.stdin.end('q');
   await once(film, 'close');
-  writeFileSync(join(OUT, 'captions.json'), JSON.stringify({ end, captions }, null, 2));
+  writeFileSync(join(OUT, 'captions.json'), JSON.stringify({ end, captions, moves }, null, 2));
   mouse.stdin.end();
   maya.close();
   await sari.close();
