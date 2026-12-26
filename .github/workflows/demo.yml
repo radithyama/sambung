@@ -1,0 +1,38 @@
+# Films the demo on a real Windows desktop. Runs when this branch is pushed.
+name: Demo recording
+on:
+  push:
+    branches: [demo-recording]
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npm run build
+      - run: choco install ffmpeg -y --no-progress
+      - name: Prepare the desktop
+        shell: powershell
+        run: |
+          tzutil /s "SE Asia Standard Time"
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Start-Sleep 3
+          (New-Object -ComObject Shell.Application).MinimizeAll()
+      - run: npx tsx demo/record.ts
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: demo
+          path: apps/desktop/demo/output
+          compression-level: 0
