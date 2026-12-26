@@ -1,0 +1,50 @@
+{
+  "name": "sambung",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first desktop team chat that turns conversations into tasks",
+  "license": "MIT",
+  "author": "Radithya Mirza Aribowo",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "server": "npm run dev -w @sambung/server",
+    "desktop": "npm run dev -w @sambung/desktop",
+    "desktop:sari": "npm run start:profile -w @sambung/desktop -- --profile=sari",
+    "desktop:budi": "npm run start:profile -w @sambung/desktop -- --profile=budi",
+    "build": "npm run build -w @sambung/desktop",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "npm run test:e2e -w @sambung/desktop",
+    "eval:agent": "npm run eval -w @sambung/server",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "seed:history": "npm run seed:history -w @sambung/server --",
+    "bench": "npm run bench -w @sambung/desktop"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "tar": "8.2.1",
+    "minimatch": "11.0.27",
+    "semver": "7.8.6"
+  }
+}
