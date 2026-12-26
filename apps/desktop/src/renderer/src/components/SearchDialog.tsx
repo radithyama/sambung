@@ -61,7 +61,7 @@ export function SearchDialog() {
           onChange={(event) => setQuery(event.target.value)}
           aria-label={t('searchMessages')}
           maxLength={200}
-          autoFocus
+          data-autofocus
         />
         <p className="muted" role="status">
           {summary}

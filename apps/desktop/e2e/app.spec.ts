@@ -55,7 +55,8 @@ test('work done offline survives a restart and merges on reconnecting', async ({
 test('search opens an older message in another channel', async ({ signIn }) => {
   const { page } = await signIn('maya');
   await page.keyboard.press('Control+k');
-  await page.getByRole('searchbox').fill('invoi');
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await page.keyboard.type('invoi');
   const result = page.getByRole('button', { name: /export their invoices/ });
   await expect(result).toBeVisible();
   await page.keyboard.press('ArrowDown');
@@ -91,6 +92,7 @@ test('in a narrow window the task list makes room, and tasks open from their mes
   await send(page, 'I will send the slides tomorrow');
   await page.getByRole('button', { name: 'Create task' }).click();
   await page.getByRole('button', { name: 'Task: Send the slides' }).click();
+  await expect(page.getByLabel('What needs doing?')).toBeFocused();
   await page.getByLabel('What needs doing?').fill('Send the new slides');
   await page.getByRole('button', { name: 'Save task', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Task: Send the new slides' })).toBeVisible();

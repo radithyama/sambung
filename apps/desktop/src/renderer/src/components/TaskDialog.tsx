@@ -69,7 +69,7 @@ export function TaskDialog({ draft }: { draft: TaskDraft }) {
             maxLength={MAX_TITLE_LENGTH}
             pattern=".*\S.*"
             required
-            autoFocus
+            data-autofocus
           />
         </label>
         <label className="field">

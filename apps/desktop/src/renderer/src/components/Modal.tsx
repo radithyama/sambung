@@ -12,6 +12,8 @@ export function Modal({ title, children }: { title: string; children: ReactNode 
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    // React's autoFocus runs too early here: showModal then moves focus to the close button.
+    dialog?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     return () => dialog?.close();
   }, []);
 

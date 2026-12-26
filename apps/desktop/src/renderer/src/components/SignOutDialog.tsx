@@ -15,7 +15,7 @@ export function SignOutDialog() {
           <button type="button" className="danger" onClick={() => run(bridge.invoke('logout'))}>
             {t('signOut')}
           </button>
-          <button type="button" onClick={closeDialog} autoFocus>
+          <button type="button" onClick={closeDialog} data-autofocus>
             {t('cancel')}
           </button>
         </div>
