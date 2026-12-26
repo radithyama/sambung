@@ -1,0 +1,42 @@
+appId: site.radithyama.sambung
+productName: Sambung
+copyright: Copyright © 2026 Radithya Mirza Aribowo
+directories:
+  buildResources: assets
+  output: release
+files:
+  - out/**
+  - assets/**
+  - package.json
+asar: true
+protocols:
+  - name: Sambung message link
+    schemes: [sambung]
+# Switches off ways of starting the app that attackers use to run their own code.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target: [nsis]
+  icon: assets/icon.png
+nsis:
+  # Installs for the current person, so no administrator rights are needed.
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target: [dmg, zip]
+  icon: assets/icon.png
+  category: public.app-category.business
+linux:
+  target: [AppImage]
+  icon: assets/icon.png
+  category: Office
+publish:
+  provider: github
+  owner: radithyama
+  repo: sambung
