@@ -1,0 +1,162 @@
+{
+  "end": 74.252,
+  "captions": [
+    {
+      "at": 0,
+      "text": "A sprint check-in. Sari (left) leads the sprint. Budi (right) is the developer."
+    },
+    {
+      "at": 14.251,
+      "text": "Sambung spots the task, who it is for and when it is due."
+    },
+    {
+      "at": 17.451,
+      "text": "Nothing is created until someone accepts."
+    },
+    {
+      "at": 20.89,
+      "text": "Budi gets on a train and loses his connection. He keeps working."
+    },
+    {
+      "at": 29.022,
+      "text": "Offline, Budi moves the deadline to Tuesday."
+    },
+    {
+      "at": 33.863,
+      "text": "At the same time, Sari renames the same task."
+    },
+    {
+      "at": 39.416,
+      "text": "Back online: his message arrives, and both changes to the task survive."
+    },
+    {
+      "at": 49.445,
+      "text": "It understands Indonesian too."
+    },
+    {
+      "at": 57.312,
+      "text": "Search every message instantly, even offline."
+    },
+    {
+      "at": 63.703,
+      "text": "Made for everyone: language, dark mode and text size."
+    }
+  ],
+  "moves": [
+    {
+      "at": 2.576,
+      "x": 1521,
+      "y": 867
+    },
+    {
+      "at": 8.078,
+      "x": 561,
+      "y": 867
+    },
+    {
+      "at": 17.473,
+      "x": 1376,
+      "y": 614
+    },
+    {
+      "at": 20.909,
+      "x": 1093,
+      "y": 831
+    },
+    {
+      "at": 22.634,
+      "x": 1521,
+      "y": 867
+    },
+    {
+      "at": 29.049,
+      "x": 1437,
+      "y": 505
+    },
+    {
+      "at": 30.429,
+      "x": 1440,
+      "y": 581
+    },
+    {
+      "at": 32.155,
+      "x": 1235,
+      "y": 639
+    },
+    {
+      "at": 33.893,
+      "x": 477,
+      "y": 505
+    },
+    {
+      "at": 35.271,
+      "x": 480,
+      "y": 404
+    },
+    {
+      "at": 37.383,
+      "x": 275,
+      "y": 639
+    },
+    {
+      "at": 39.442,
+      "x": 1093,
+      "y": 830
+    },
+    {
+      "at": 41.853,
+      "x": 874,
+      "y": 66
+    },
+    {
+      "at": 42.705,
+      "x": 1834,
+      "y": 66
+    },
+    {
+      "at": 47.756,
+      "x": 927,
+      "y": 65
+    },
+    {
+      "at": 48.58,
+      "x": 1887,
+      "y": 65
+    },
+    {
+      "at": 49.463,
+      "x": 561,
+      "y": 867
+    },
+    {
+      "at": 54.651,
+      "x": 416,
+      "y": 761
+    },
+    {
+      "at": 57.334,
+      "x": 133,
+      "y": 63
+    },
+    {
+      "at": 60.673,
+      "x": 480,
+      "y": 549
+    },
+    {
+      "at": 63.721,
+      "x": 1093,
+      "y": 896
+    },
+    {
+      "at": 66.418,
+      "x": 1579,
+      "y": 327
+    },
+    {
+      "at": 68.582,
+      "x": 1328,
+      "y": 427
+    }
+  ]
+}
