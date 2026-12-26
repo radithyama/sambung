@@ -63,7 +63,10 @@ export const test = base.extend<Fixtures>({
         env: { ...(process.env as Record<string, string>), SAMBUNG_DATA_DIR: dataDir },
       });
       running.push(app);
-      return { app, page: await app.firstWindow() };
+      const page = await app.firstWindow();
+      // The layout depends on the width, and test machines have small screens.
+      await page.setViewportSize({ width: 1280, height: 800 });
+      return { app, page };
     });
     await Promise.all(running.map((app) => app.close().catch(() => undefined)));
   },

@@ -57,9 +57,9 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('everything fits in a small window with the largest text', async ({ signIn }) => {
-  const { app, page } = await signIn('sari');
+  const { page } = await signIn('sari');
   await page.evaluate(() => window.sambung.invoke('updateSettings', { textScale: 1.5 }));
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(600, 600));
+  await page.setViewportSize({ width: 600, height: 600 });
   await page.getByRole('button', { name: 'Open channel list' }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Open channel list' })).toBeFocused();

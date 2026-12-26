@@ -40,19 +40,21 @@ npm run desktop:budi
 
 Choose **Sari Wulandari** in one and **Budi Santoso** in the other. Press Windows + Left arrow and Windows + Right arrow to place them side by side.
 
+In a narrow window the task list closes to leave room for the conversation. The **Tasks** button opens it, and the green **Task** label under a message opens that task directly.
+
 **Don't turn off the VM's network to show offline work.** You would lose your own connection to it. Use **Work offline** in the app.
 
 ## What to record (about 90 seconds)
 
-| Time    | Show                                                                                                                                                     |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0–10 s  | Both windows, and one sentence: "Chat that works offline and turns promises into tasks."                                                                 |
-| 10–20 s | Type in Budi's window. Sari sees "Budi is typing…" and then the message.                                                                                 |
-| 20–35 s | As Sari, write "Budi, please prepare the demo by Friday". Choose **Create task**.                                                                        |
-| 35–60 s | As Budi, choose **Work offline**, send a message, and change the task's date. As Sari, rename the same task. Choose **Go online**. Both changes survive. |
-| 60–70 s | Press Ctrl + K, search for "invoice", and open the result.                                                                                               |
-| 70–80 s | In Settings, switch the language, the text size and dark mode.                                                                                           |
-| 80–90 s | The repository page.                                                                                                                                     |
+| Time    | Show                                                                                                                                                                                                      |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0–10 s  | Both windows, and one sentence: "Chat that works offline and turns promises into tasks."                                                                                                                  |
+| 10–20 s | Type in Budi's window. Sari sees "Budi is typing…" and then the message.                                                                                                                                  |
+| 20–35 s | As Sari, write "Budi, please prepare the demo by Friday". Choose **Create task**.                                                                                                                         |
+| 35–60 s | As Budi, choose **Work offline**, send a message, then click the green **Task** label and change the date. As Sari, click the same label and rename the task. Choose **Go online**. Both changes survive. |
+| 60–70 s | Press Ctrl + K, search for "invoice", and open the result.                                                                                                                                                |
+| 70–80 s | In Settings, switch the language, the text size and dark mode.                                                                                                                                            |
+| 80–90 s | The repository page.                                                                                                                                                                                      |
 
 Record on your own computer rather than inside the VM, because the video will be smoother. Measure speed on a physical computer: a VM without a graphics card feels slower than the app is.
 
