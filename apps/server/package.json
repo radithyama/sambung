@@ -1,0 +1,28 @@
+{
+  "name": "@sambung/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "eval": "tsx src/agent/eval.ts",
+    "seed:history": "tsx src/seedHistory.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.1",
+    "@sambung/shared": "*",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "tsx": "{\n  @sambung/server: ^4.23.16\n}",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2"
+  }
+}
