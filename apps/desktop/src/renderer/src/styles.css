@@ -770,6 +770,7 @@ kbd {
   flex: 1;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   justify-items: start;
   padding: 8px;
@@ -827,6 +828,7 @@ kbd {
 }
 .search-results button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 2px;
   width: 100%;
