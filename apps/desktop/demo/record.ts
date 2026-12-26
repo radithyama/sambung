@@ -161,7 +161,7 @@ const film = spawn(
   'ffmpeg',
   // prettier-ignore
   ['-y', '-loglevel', 'error', '-stats', '-f', 'gdigrab', '-framerate', '30', '-draw_mouse', '1',
-   '-i', 'desktop', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '16',
+   '-i', 'desktop', '-c:v', 'libx264', '-preset', 'superfast', '-crf', '19',
    '-pix_fmt', 'yuv420p', join(OUT, 'raw.mp4')],
   { stdio: ['pipe', 'inherit', 'pipe'] },
 );
